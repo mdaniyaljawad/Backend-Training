@@ -1,0 +1,13 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative '../lib/car_garage'
+
+path = ARGV.fetch(0) { File.join(__dir__, '..', 'data', 'cars.json') }
+report = CarGarage::PriceReport.from_file(path)
+
+puts 'Average price per make'
+report.average_price_per_make.sort.each { |make, avg| puts format('  %-8<make>s %10.2<avg>f', make: make, avg: avg) }
+puts
+puts 'Makes with more than ten cars'
+puts report.makes_with_more_than(10).sort.map { |make| "  #{make}" }

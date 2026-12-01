@@ -1,0 +1,40 @@
+Run options: include {debug_demo: true}
+CarGarage::Car
+[4, 13] in ~/Work/Backend-Training/Week-1/Day-5/car_garage/spec/debug/failing_example_spec.rb
+     4| #   bundle exec rspec --tag debug_demo
+     5| RSpec.describe CarGarage::Car, :debug_demo do
+     6|   it 'sells a 1975 Ford Pinto at 10 percent off (it should NOT be for sale)' do
+     7|     car = described_class.new(make: 'Ford', model: 'Pinto', year: 1975, price: 3000, for_sale: false)
+     8| 
+=>   9|     binding.break # rubocop:disable Lint/Debugger
+    10| 
+    11|     expect(car.sell!(10)).to eq(2700.0)
+    12|   end
+    13| end
+=>#0	block in <top (required)> (2 levels) at ~/Work/Backend-Training/Week-1/Day-5/car_garage/spec/debug/failing_example_spec.rb:9
+  #1	[C] BasicObject#instance_exec at ~/Work/Backend-Training/Week-1/Day-5/car_garage/vendor/bundle/ruby/3.4.0/gems/rspec-core-3.13.7/lib/rspec/core/example.rb:263
+  # and 41 frames (use `bt' command for all frames)
+(rdbg) (rdbg) p car    # command
+=> #<CarGarage::Car:0x0000000126700298 @for_sale=false, @make="Ford", @model="Pinto", @price=3000, @year=1975>
+(rdbg) (ruby) car.for_sale?
+false
+(rdbg) (ruby) car.price
+3000
+(rdbg) (ruby) car.name
+"1975 Ford Pinto"
+(rdbg) (rdbg) info locals    # command
+%self = #<RSpec::ExampleGroups::CarGarageCar_2 "sells a 1975 Ford Pinto at 1...>
+car = #<CarGarage::Car:0x0000000126700298 @make="Ford", @model="Pinto", @yea...>
+(rdbg) (rdbg) continue    # command
+  sells a 1975 Ford Pinto at 10 percent off (it should NOT be for sale) (FAILED - 1)
+Failures:
+  1) CarGarage::Car sells a 1975 Ford Pinto at 10 percent off (it should NOT be for sale)
+     Failure/Error: raise NotForSale, self unless for_sale?
+     CarGarage::NotForSale:
+       1975 Ford Pinto is not for sale
+     # ./lib/car_garage/car.rb:32:in 'CarGarage::Car#sell!'
+     # ./spec/debug/failing_example_spec.rb:11:in 'block (2 levels) in <top (required)>'
+Finished in 0.05088 seconds (files took 0.36401 seconds to load)
+1 example, 1 failure
+Failed examples:
+rspec ./spec/debug/failing_example_spec.rb:6 # CarGarage::Car sells a 1975 Ford Pinto at 10 percent off (it should NOT be for sale)
