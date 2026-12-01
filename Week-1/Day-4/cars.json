@@ -1,0 +1,410 @@
+[
+  {
+    "id": "TOY-1",
+    "make": "Toyota",
+    "model": "M1",
+    "year": 2013,
+    "price": 18500,
+    "for_sale": true
+  },
+  {
+    "id": "TOY-2",
+    "make": "Toyota",
+    "model": "M2",
+    "year": 2014,
+    "price": 19000,
+    "for_sale": true
+  },
+  {
+    "id": "TOY-3",
+    "make": "Toyota",
+    "model": "M3",
+    "year": 2015,
+    "price": 19500,
+    "for_sale": true
+  },
+  {
+    "id": "TOY-4",
+    "make": "Toyota",
+    "model": "M4",
+    "year": 2016,
+    "price": 20000,
+    "for_sale": true
+  },
+  {
+    "id": "TOY-5",
+    "make": "Toyota",
+    "model": "M5",
+    "year": 2017,
+    "price": 20500,
+    "for_sale": true
+  },
+  {
+    "id": "TOY-6",
+    "make": "Toyota",
+    "model": "M6",
+    "year": 2018,
+    "price": 21000,
+    "for_sale": true
+  },
+  {
+    "id": "TOY-7",
+    "make": "Toyota",
+    "model": "M7",
+    "year": 2019,
+    "price": 21500,
+    "for_sale": false
+  },
+  {
+    "id": "TOY-8",
+    "make": "Toyota",
+    "model": "M8",
+    "year": 2020,
+    "price": 22000,
+    "for_sale": true
+  },
+  {
+    "id": "TOY-9",
+    "make": "Toyota",
+    "model": "M9",
+    "year": 2021,
+    "price": 22500,
+    "for_sale": true
+  },
+  {
+    "id": "TOY-10",
+    "make": "Toyota",
+    "model": "M10",
+    "year": 2022,
+    "price": 23000,
+    "for_sale": true
+  },
+  {
+    "id": "TOY-11",
+    "make": "Toyota",
+    "model": "M11",
+    "year": 2023,
+    "price": 23500,
+    "for_sale": true
+  },
+  {
+    "id": "TOY-12",
+    "make": "Toyota",
+    "model": "M12",
+    "year": 2012,
+    "price": 24000,
+    "for_sale": true
+  },
+  {
+    "id": "TOY-13",
+    "make": "Toyota",
+    "model": "M13",
+    "year": 2013,
+    "price": 24500,
+    "for_sale": true
+  },
+  {
+    "id": "TOY-14",
+    "make": "Toyota",
+    "model": "M14",
+    "year": 2014,
+    "price": 25000,
+    "for_sale": false
+  },
+  {
+    "id": "HON-1",
+    "make": "Honda",
+    "model": "M1",
+    "year": 2013,
+    "price": 17500,
+    "for_sale": true
+  },
+  {
+    "id": "HON-2",
+    "make": "Honda",
+    "model": "M2",
+    "year": 2014,
+    "price": 18000,
+    "for_sale": true
+  },
+  {
+    "id": "HON-3",
+    "make": "Honda",
+    "model": "M3",
+    "year": 2015,
+    "price": 18500,
+    "for_sale": true
+  },
+  {
+    "id": "HON-4",
+    "make": "Honda",
+    "model": "M4",
+    "year": 2016,
+    "price": 19000,
+    "for_sale": true
+  },
+  {
+    "id": "HON-5",
+    "make": "Honda",
+    "model": "M5",
+    "year": 2017,
+    "price": 19500,
+    "for_sale": true
+  },
+  {
+    "id": "HON-6",
+    "make": "Honda",
+    "model": "M6",
+    "year": 2018,
+    "price": 20000,
+    "for_sale": true
+  },
+  {
+    "id": "HON-7",
+    "make": "Honda",
+    "model": "M7",
+    "year": 2019,
+    "price": 20500,
+    "for_sale": false
+  },
+  {
+    "id": "HON-8",
+    "make": "Honda",
+    "model": "M8",
+    "year": 2020,
+    "price": 21000,
+    "for_sale": true
+  },
+  {
+    "id": "HON-9",
+    "make": "Honda",
+    "model": "M9",
+    "year": 2021,
+    "price": 21500,
+    "for_sale": true
+  },
+  {
+    "id": "HON-10",
+    "make": "Honda",
+    "model": "M10",
+    "year": 2022,
+    "price": 22000,
+    "for_sale": true
+  },
+  {
+    "id": "HON-11",
+    "make": "Honda",
+    "model": "M11",
+    "year": 2023,
+    "price": 22500,
+    "for_sale": true
+  },
+  {
+    "id": "HON-12",
+    "make": "Honda",
+    "model": "M12",
+    "year": 2012,
+    "price": 23000,
+    "for_sale": true
+  },
+  {
+    "id": "NIS-1",
+    "make": "Nissan",
+    "model": "M1",
+    "year": 2013,
+    "price": 15500,
+    "for_sale": true
+  },
+  {
+    "id": "NIS-2",
+    "make": "Nissan",
+    "model": "M2",
+    "year": 2014,
+    "price": 16000,
+    "for_sale": true
+  },
+  {
+    "id": "NIS-3",
+    "make": "Nissan",
+    "model": "M3",
+    "year": 2015,
+    "price": 16500,
+    "for_sale": true
+  },
+  {
+    "id": "NIS-4",
+    "make": "Nissan",
+    "model": "M4",
+    "year": 2016,
+    "price": 17000,
+    "for_sale": true
+  },
+  {
+    "id": "NIS-5",
+    "make": "Nissan",
+    "model": "M5",
+    "year": 2017,
+    "price": 17500,
+    "for_sale": true
+  },
+  {
+    "id": "NIS-6",
+    "make": "Nissan",
+    "model": "M6",
+    "year": 2018,
+    "price": 18000,
+    "for_sale": true
+  },
+  {
+    "id": "NIS-7",
+    "make": "Nissan",
+    "model": "M7",
+    "year": 2019,
+    "price": 18500,
+    "for_sale": false
+  },
+  {
+    "id": "NIS-8",
+    "make": "Nissan",
+    "model": "M8",
+    "year": 2020,
+    "price": 19000,
+    "for_sale": true
+  },
+  {
+    "id": "NIS-9",
+    "make": "Nissan",
+    "model": "M9",
+    "year": 2021,
+    "price": 19500,
+    "for_sale": true
+  },
+  {
+    "id": "NIS-10",
+    "make": "Nissan",
+    "model": "M10",
+    "year": 2022,
+    "price": 20000,
+    "for_sale": true
+  },
+  {
+    "id": "NIS-11",
+    "make": "Nissan",
+    "model": "M11",
+    "year": 2023,
+    "price": 20500,
+    "for_sale": true
+  },
+  {
+    "id": "BMW-1",
+    "make": "BMW",
+    "model": "M1",
+    "year": 2013,
+    "price": 32500,
+    "for_sale": true
+  },
+  {
+    "id": "BMW-2",
+    "make": "BMW",
+    "model": "M2",
+    "year": 2014,
+    "price": 33000,
+    "for_sale": true
+  },
+  {
+    "id": "BMW-3",
+    "make": "BMW",
+    "model": "M3",
+    "year": 2015,
+    "price": 33500,
+    "for_sale": true
+  },
+  {
+    "id": "BMW-4",
+    "make": "BMW",
+    "model": "M4",
+    "year": 2016,
+    "price": 34000,
+    "for_sale": true
+  },
+  {
+    "id": "BMW-5",
+    "make": "BMW",
+    "model": "M5",
+    "year": 2017,
+    "price": 34500,
+    "for_sale": true
+  },
+  {
+    "id": "BMW-6",
+    "make": "BMW",
+    "model": "M6",
+    "year": 2018,
+    "price": 35000,
+    "for_sale": true
+  },
+  {
+    "id": "BMW-7",
+    "make": "BMW",
+    "model": "M7",
+    "year": 2019,
+    "price": 35500,
+    "for_sale": false
+  },
+  {
+    "id": "BMW-8",
+    "make": "BMW",
+    "model": "M8",
+    "year": 2020,
+    "price": 36000,
+    "for_sale": true
+  },
+  {
+    "id": "BMW-9",
+    "make": "BMW",
+    "model": "M9",
+    "year": 2021,
+    "price": 36500,
+    "for_sale": true
+  },
+  {
+    "id": "BMW-10",
+    "make": "BMW",
+    "model": "M10",
+    "year": 2022,
+    "price": 37000,
+    "for_sale": true
+  },
+  {
+    "id": "KIA-1",
+    "make": "Kia",
+    "model": "M1",
+    "year": 2013,
+    "price": 14500,
+    "for_sale": true
+  },
+  {
+    "id": "KIA-2",
+    "make": "Kia",
+    "model": "M2",
+    "year": 2014,
+    "price": 15000,
+    "for_sale": true
+  },
+  {
+    "id": "KIA-3",
+    "make": "Kia",
+    "model": "M3",
+    "year": 2015,
+    "price": 15500,
+    "for_sale": true
+  },
+  {
+    "id": "KIA-4",
+    "make": "Kia",
+    "model": "M4",
+    "year": 2016,
+    "price": 16000,
+    "for_sale": true
+  }
+]

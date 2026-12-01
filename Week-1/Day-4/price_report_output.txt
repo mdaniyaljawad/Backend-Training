@@ -1,0 +1,11 @@
+Average price per make
+  BMW        34750.00
+  Honda      20250.00
+  Kia        15250.00
+  Nissan     18000.00
+  Toyota     21750.00
+
+Makes with more than ten cars
+  Toyota    14 cars
+  Honda     12 cars
+  Nissan    11 cars

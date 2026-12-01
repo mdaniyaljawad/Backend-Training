@@ -1,0 +1,9 @@
+2013 Toyota M1         list  18500.00  after 10% off  16650.00
+2014 Toyota M2         list  19000.00  after 10% off  17100.00
+2015 Toyota M3         list  19500.00  after 10% off  17550.00
+2016 Toyota M4         list  20000.00  after 10% off  18000.00
+2017 Toyota M5         list  20500.00  after 10% off  18450.00
+2018 Toyota M6         list  21000.00  after 10% off  18900.00
+skipped: 2019 Toyota M7 is not for sale
+2020 Toyota M8         list  22000.00  after 10% off  19800.00
+skipped: 1975 Ford Pinto is not for sale
