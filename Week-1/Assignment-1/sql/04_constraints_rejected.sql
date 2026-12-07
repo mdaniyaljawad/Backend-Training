@@ -1,0 +1,21 @@
+USE autocare;
+
+INSERT INTO bookings (customer_id, vehicle_id, branch_id, scheduled_at) VALUES (1, 2, 1, '2026-12-20 10:00:00');
+INSERT INTO jobs (customer_id, vehicle_id, branch_id) VALUES (1, 2, 1);
+INSERT INTO jobs (booking_id, customer_id, vehicle_id, branch_id) VALUES (1, 1, 1, 1);
+INSERT INTO jobs (booking_id, customer_id, vehicle_id, branch_id) VALUES (2, 2, 2, 2);
+INSERT INTO job_services (job_id, service_id, branch_id, technician_id, unit_price) VALUES (4, 3, 1, 3, 1000);
+INSERT INTO job_services (job_id, service_id, branch_id, unit_price) VALUES (4, 3, 1, 1000), (4, 3, 1, 1000);
+INSERT INTO job_parts (job_id, part_id, quantity, unit_price) VALUES (4, 1, 0, 800);
+INSERT INTO job_parts (job_id, part_id, quantity, unit_price) VALUES (4, 1, 1, -5);
+INSERT INTO jobs (customer_id, vehicle_id, branch_id, status) VALUES (1, 1, 1, 'completed');
+UPDATE jobs SET status = 'completed', completed_at = '2020-01-01 00:00:00' WHERE id = 4;
+INSERT INTO invoices (job_id, total_amount) VALUES (1, 100);
+INSERT INTO payments (invoice_id, amount, method) VALUES (3, 0, 'cash');
+INSERT INTO payments (invoice_id, amount, method) VALUES (3, -50, 'cash');
+INSERT INTO payments (invoice_id, amount, method) VALUES (3, 50, 'cheque');
+INSERT INTO vehicles (customer_id, registration_number, make, model, manufacture_year) VALUES (1, 'LEA-1234', 'X', 'Y', 2020);
+DELETE FROM jobs WHERE id = 1;
+DELETE FROM customers WHERE id = 1;
+DELETE FROM services WHERE service_code = 'OIL';
+UPDATE bookings SET branch_id = 2 WHERE id = 1;

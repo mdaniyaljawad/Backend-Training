@@ -1,0 +1,38 @@
+INSERT INTO bookings (customer_id, vehicle_id, branch_id, scheduled_at) VALUES (1, 2, 1, '2026-12-20 10:00:00');
+  >>> ERROR 1452 (23000) at line 1: Cannot add or update a child row: a foreign key constraint fails (`autocare`.`bookings`, CONSTRAINT `fk_bookings_vehicle_owner` ...
+INSERT INTO jobs (customer_id, vehicle_id, branch_id) VALUES (1, 2, 1);
+  >>> ERROR 1452 (23000) at line 1: Cannot add or update a child row: a foreign key constraint fails (`autocare`.`jobs`, CONSTRAINT `fk_jobs_vehicle_owner` ...
+INSERT INTO jobs (booking_id, customer_id, vehicle_id, branch_id) VALUES (1, 1, 1, 1);
+  >>> ERROR 1062 (23000) at line 1: Duplicate entry '1' for key 'jobs.uq_jobs_booking'
+INSERT INTO jobs (booking_id, customer_id, vehicle_id, branch_id) VALUES (2, 2, 2, 2);
+  >>> ERROR 1452 (23000) at line 1: Cannot add or update a child row: a foreign key constraint fails (`autocare`.`jobs`, CONSTRAINT `fk_jobs_booking` ...
+INSERT INTO job_services (job_id, service_id, branch_id, technician_id, unit_price) VALUES (4, 3, 1, 3, 1000);
+  >>> ERROR 1452 (23000) at line 1: Cannot add or update a child row: a foreign key constraint fails (`autocare`.`job_services`, CONSTRAINT `fk_job_services_technician` ...
+INSERT INTO job_services (job_id, service_id, branch_id, unit_price) VALUES (4, 3, 1, 1000), (4, 3, 1, 1000);
+  >>> ERROR 1062 (23000) at line 1: Duplicate entry '4-3' for key 'job_services.PRIMARY'
+INSERT INTO job_parts (job_id, part_id, quantity, unit_price) VALUES (4, 1, 0, 800);
+  >>> ERROR 3819 (HY000) at line 1: Check constraint 'ck_job_parts_qty' is violated.
+INSERT INTO job_parts (job_id, part_id, quantity, unit_price) VALUES (4, 1, 1, -5);
+  >>> ERROR 3819 (HY000) at line 1: Check constraint 'ck_job_parts_price' is violated.
+INSERT INTO jobs (customer_id, vehicle_id, branch_id, status) VALUES (1, 1, 1, 'completed');
+  >>> ERROR 3819 (HY000) at line 1: Check constraint 'ck_jobs_completion' is violated.
+UPDATE jobs SET status = 'completed', completed_at = '2020-01-01 00:00:00' WHERE id = 4;
+  >>> ERROR 3819 (HY000) at line 1: Check constraint 'ck_jobs_time_order' is violated.
+INSERT INTO invoices (job_id, total_amount) VALUES (1, 100);
+  >>> ERROR 1062 (23000) at line 1: Duplicate entry '1' for key 'invoices.uq_invoices_job'
+INSERT INTO payments (invoice_id, amount, method) VALUES (3, 0, 'cash');
+  >>> ERROR 3819 (HY000) at line 1: Check constraint 'ck_payments_amount' is violated.
+INSERT INTO payments (invoice_id, amount, method) VALUES (3, -50, 'cash');
+  >>> ERROR 3819 (HY000) at line 1: Check constraint 'ck_payments_amount' is violated.
+INSERT INTO payments (invoice_id, amount, method) VALUES (3, 50, 'cheque');
+  >>> ERROR 1265 (01000) at line 1: Data truncated for column 'method' at row 1
+INSERT INTO vehicles (customer_id, registration_number, make, model, manufacture_year) VALUES (1, 'LEA-1234', 'X', 'Y', 2020);
+  >>> ERROR 1062 (23000) at line 1: Duplicate entry 'LEA-1234' for key 'vehicles.uq_vehicles_registration'
+DELETE FROM jobs WHERE id = 1;
+  >>> ERROR 1451 (23000) at line 1: Cannot delete or update a parent row: a foreign key constraint fails (`autocare`.`invoices`, CONSTRAINT `fk_invoices_job` ...
+DELETE FROM customers WHERE id = 1;
+  >>> ERROR 1451 (23000) at line 1: Cannot delete or update a parent row: a foreign key constraint fails (`autocare`.`bookings`, CONSTRAINT `fk_bookings_customer` ...
+DELETE FROM services WHERE service_code = 'OIL';
+  >>> ERROR 1451 (23000) at line 1: Cannot delete or update a parent row: a foreign key constraint fails (`autocare`.`job_services`, CONSTRAINT `fk_job_services_service` ...
+UPDATE bookings SET branch_id = 2 WHERE id = 1;
+  >>> ERROR 1451 (23000) at line 1: Cannot delete or update a parent row: a foreign key constraint fails (`autocare`.`jobs`, CONSTRAINT `fk_jobs_booking` ...
