@@ -1,0 +1,54 @@
+a)
++-------------+------------+----------+----------------+-----------------------+------------------+
+| playlist    | visibility | position | track          | artists               | duration_seconds |
++-------------+------------+----------+----------------+-----------------------+------------------+
+| Workout Mix | public     |        1 | Run It Up      | Nova Rae, Zain Kareem |              214 |
+| Workout Mix | public     |        2 | Sunrise Sprint | Nova Rae              |              187 |
+| Workout Mix | public     |        3 | Night Drive    | Mira Sol              |              198 |
++-------------+------------+----------+----------------+-----------------------+------------------+
+
+b)
++-------------+------------+--------------+-----------------+-------------+
+| album       | album_type | track_number | track           | artist_role |
++-------------+------------+--------------+-----------------+-------------+
+| City Pulse  | album      |            1 | Run It Up       | primary     |
+| City Pulse  | album      |            2 | Sunrise Sprint  | primary     |
+| City Pulse  | album      |            3 | Midnight Loop   | NULL        |
+| Golden Hour | album      |            1 | Golden Hour     | primary     |
+| Golden Hour | album      |            2 | Lantern Streets | featured    |
++-------------+------------+--------------+-----------------+-------------+
+
+c)
++---------------------+----------------+-----------------------+------------+----------+------------------+
+| started_at          | track          | artists               | album      | source   | seconds_listened |
++---------------------+----------------+-----------------------+------------+----------+------------------+
+| 2026-12-05 09:30:00 | Run It Up      | Nova Rae, Zain Kareem | City Pulse | album    |              120 |
+| 2026-12-02 18:04:00 | Sunrise Sprint | Nova Rae              | City Pulse | playlist |              187 |
+| 2026-12-02 18:00:00 | Run It Up      | Nova Rae, Zain Kareem | City Pulse | playlist |              214 |
++---------------------+----------------+-----------------------+------------+----------+------------------+
+
+d)
++----------+-----------------+-----------------------------+-------+
+| track_id | track           | artists                     | plays |
++----------+-----------------+-----------------------------+-------+
+|        1 | Run It Up       | Nova Rae, Zain Kareem       |     4 |
+|        5 | Golden Hour     | Nova Rae                    |     2 |
+|        6 | Lantern Streets | The Lahore Lights, Nova Rae |     1 |
+|        2 | Sunrise Sprint  | Nova Rae                    |     1 |
++----------+-----------------+-----------------------------+-------+
+
+e)
++----+--------------+------------------+---------------------+
+| id | display_name | email            | followed_at         |
++----+--------------+------------------+---------------------+
+|  1 | Ali          | ali@example.com  | 2026-12-01 10:30:00 |
+|  2 | Sara         | sara@example.com | 2026-12-01 12:00:00 |
++----+--------------+------------------+---------------------+
+
+f)
++----+--------------+-------------------+-----------------+------------+
+| id | display_name | email             | plan            | start_date |
++----+--------------+-------------------+-----------------+------------+
+|  3 | Usman        | usman@example.com | Premium Monthly | 2026-12-03 |
+|  1 | Ali          | ali@example.com   | Premium Monthly | 2026-12-10 |
++----+--------------+-------------------+-----------------+------------+
