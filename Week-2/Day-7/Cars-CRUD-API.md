@@ -83,11 +83,3 @@ All of these ran against the real server ([curl_output.txt](curl_output.txt) has
 | `DELETE /api/v1/cars/999` | 404 `not_found` |
 
 Every error has the same top-level `error` key, so a frontend needs only one function to handle them.
-
-## 5. Things worth knowing
-
-- **Status codes carry the meaning.** Success returns 200, 201 or 204. Missing records return 404, invalid data returns 422 and a malformed request returns 400. The error body is never sent with a 200.
-- **`create!`, `update!` and `destroy!` use the bang versions on purpose.** They raise on failure, and `rescue_from` handles the result. The plain `save` returns `false` and silently continues.
-- **The model returns every column.** `render json: car` sends everything, including `created_at` and `updated_at`. That is fine for practice. Lesson 10 adds serializers so you choose which fields go out.
-- **Prices are stored in cents** (`price_cents`, an integer), not as a float, to avoid rounding errors.
-- **Day 7 has its own databases** (`cars_api_d7_development` and `cars_api_d7_test`), so it does not touch Day 6's data.
