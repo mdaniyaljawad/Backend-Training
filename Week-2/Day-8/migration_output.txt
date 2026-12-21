@@ -1,0 +1,33 @@
+$ bin/rails db:migrate
+== 20261221124552 CreateDealers: migrating ====================================
+-- create_table(:dealers)
+   -> 0.0126s
+-- add_index(:dealers, :name, {unique: true})
+   -> 0.0065s
+== 20261221124552 CreateDealers: migrated (0.0192s) ===========================
+
+== 20261221124553 CreateCars: migrating =======================================
+-- create_table(:cars)
+   -> 0.0153s
+-- add_index(:cars, :vin, {unique: true})
+   -> 0.0028s
+== 20261221124553 CreateCars: migrated (0.0182s) ==============================
+
+
+$ bin/rails db:rollback   (newest migration only)
+== 20261221124553 CreateCars: reverting =======================================
+-- remove_index(:cars, :vin, {unique: true})
+   -> 0.0112s
+-- drop_table(:cars)
+   -> 0.0029s
+== 20261221124553 CreateCars: reverted (0.0264s) ==============================
+
+
+$ bin/rails db:migrate
+== 20261221124553 CreateCars: migrating =======================================
+-- create_table(:cars)
+   -> 0.0118s
+-- add_index(:cars, :vin, {unique: true})
+   -> 0.0022s
+== 20261221124553 CreateCars: migrated (0.0140s) ==============================
+

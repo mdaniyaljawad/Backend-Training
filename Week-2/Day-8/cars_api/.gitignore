@@ -1,0 +1,12 @@
+/log/*
+/tmp/*
+/storage/*
+!/log/.keep
+!/tmp/.keep
+!/storage/.keep
+/config/master.key
+/config/*.key
+.env*
+/public/assets
+/node_modules
+/vendor/bundle

@@ -1,0 +1,123 @@
+irb> dealer = Dealer.first
+=> #<Dealer id: 1, name: "Marina Motors", city: "Dubai", created_at: "2026-12-21 12:46:14.470234000 +0000", updated_at: "2026-12-21 12:46:14.470234000 +0000">
+
+irb> car = Car.create!(dealer: dealer, make: "Toyota", year: 2021, price_cents: 1_850_000, vin: " jt2bf22k1w0123456 ")
+=> #<Car id: 55, dealer_id: 1, make: "Toyota", year: 2021, price_cents: 1850000, vin: "JT2BF22K1W0123456", created_at: "2026-12-21 12:47:02.093205000 +0000", updated_at: "2026-12-21 12:47:02.093205000 +0000">
+
+irb> car.vin
+=> "JT2BF22K1W0123456"
+
+irb> Car.find(car.id).make
+=> "Toyota"
+
+irb> Car.find(999_999)
+ActiveRecord::RecordNotFound: Couldn't find Car with 'id'=999999
+
+irb> Car.find_by(vin: "JT2BF22K1W0123456")&.make
+=> "Toyota"
+
+irb> Car.find_by(vin: "NOPE")
+=> nil
+
+irb> Car.where(make: "Zzz")
+=> #<ActiveRecord::Relation []>
+
+irb> Car.where(make: "Zzz").first
+=> nil
+
+irb> Car.where(make: "Toyota").order(year: :desc).limit(3).map { |c| [c.vin, c.year] }
+=> [["SEEDVIN0000000021", 2025], ["SEEDVIN0000000009", 2024], ["SEEDVIN0000000042", 2024]]
+
+irb> Car.where(make: "Toyota").to_sql
+=> "SELECT \"cars\".* FROM \"cars\" WHERE \"cars\".\"make\" = 'Toyota'"
+
+irb> Car.where(make: "Toyota").order(year: :desc).class
+=> Car::ActiveRecord_Relation
+
+irb> car.update!(price_cents: 1_750_000)
+=> true
+
+irb> car.price_cents
+=> 1750000
+
+irb> car.update(year: nil)
+=> false
+
+irb> car.errors.full_messages
+=> ["Year is not a number"]
+
+irb> car.reload.year
+=> 2021
+
+irb> car.update!(year: nil)
+ActiveRecord::RecordInvalid: Validation failed: Year is not a number
+
+irb> Car.create(year: nil).persisted?
+=> false
+
+irb> c = Car.new(make: "", year: 1800)
+=> #<Car id: nil, dealer_id: nil, make: "", year: 1800, price_cents: 0, vin: nil, created_at: nil, updated_at: nil>
+
+irb> c.valid?
+=> false
+
+irb> c.errors.full_messages
+=> ["Dealer must exist", "Make can't be blank", "Year must be in 1950..2030"]
+
+irb> c.errors.as_json
+=> {dealer: ["must exist"], make: ["can't be blank"], year: ["must be in 1950..2030"]}
+
+irb> Car.create!(dealer: dealer, make: "Kia", year: 2020, vin: "JT2BF22K1W0123456")
+ActiveRecord::RecordInvalid: Validation failed: Vin has already been taken
+
+irb> row = { dealer_id: dealer.id, make: "Kia", year: 2020, vin: "JT2BF22K1W0123456", created_at: Time.current, updated_at: Time.current }
+=> {dealer_id: 1, make: "Kia", year: 2020, vin: "JT2BF22K1W0123456", created_at: 2026-12-21 12:47:02.166640000 UTC +00:00, updated_at: 2026-12-21 12:47:02.166686000 UTC +00:00}
+
+irb> Car.insert_all([row]).rows
+=> []
+
+irb> Car.insert_all!([row])
+ActiveRecord::RecordNotUnique: PG::UniqueViolation: ERROR:  duplicate key value violates unique constraint "index_cars_on_vin"
+
+irb> Car.insert_all!([row.merge(vin: "NEWVIN1", make: nil)])
+ActiveRecord::NotNullViolation: PG::NotNullViolation: ERROR:  null value in column "make" of relation "cars" violates not-null constraint
+
+irb> Car.insert_all!([row.merge(vin: "NEWVIN2", dealer_id: 999_999)])
+ActiveRecord::InvalidForeignKey: PG::ForeignKeyViolation: ERROR:  insert or update on table "cars" violates foreign key constraint "fk_rails_00723dfb92"
+
+irb> d = Dealer.first
+=> #<Dealer id: 1, name: "Marina Motors", city: "Dubai", created_at: "2026-12-21 12:46:14.470234000 +0000", updated_at: "2026-12-21 12:46:14.470234000 +0000">
+
+irb> d.cars.count
+=> 18
+
+irb> d.destroy
+=> false
+
+irb> d.errors.full_messages
+=> ["Cannot delete record because dependent cars exist"]
+
+irb> Dealer.create!(name: "Marina Motors", city: "Dubai")
+ActiveRecord::RecordInvalid: Validation failed: Name has already been taken
+
+irb> Car.count
+=> 51
+
+irb> car.destroy.destroyed?
+=> true
+
+irb> Car.count
+=> 50
+
+irb> other = Car.where(make: "Kia").first
+=> #<Car id: 2, dealer_id: 2, make: "Kia", year: 2016, price_cents: 1050000, vin: "SEEDVIN0000000001", created_at: "2026-12-21 12:46:14.539325000 +0000", updated_at: "2026-12-21 12:46:14.539325000 +0000">
+
+irb> other.delete
+=> #<Car id: 2, dealer_id: 2, make: "Kia", year: 2016, price_cents: 1050000, vin: "SEEDVIN0000000001", created_at: "2026-12-21 12:46:14.539325000 +0000", updated_at: "2026-12-21 12:46:14.539325000 +0000">
+
+irb> other.destroyed?
+=> true
+
+irb> Car.count
+=> 49
+

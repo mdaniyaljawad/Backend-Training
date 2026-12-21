@@ -1,0 +1,5 @@
+$ bin/rails db:seed
+Seeded 3 dealers and 50 cars
+
+$ bin/rails db:seed   (second time: no duplicates)
+Seeded 3 dealers and 50 cars
