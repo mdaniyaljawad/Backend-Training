@@ -1,0 +1,12 @@
+Started GET "/health" for ::1 at 2026-12-21 13:18:25 +0500
+Processing by HealthController#show as */*
+   (209.1ms)  SELECT 1 /*action='show',application='CarsApi',controller='health'*/
+  ↳ app/controllers/health_controller.rb:3:in 'HealthController#show'
+Completed 200 OK in 225ms (Views: 6.1ms | ActiveRecord: 219.3ms (1 query, 0 cached) | GC: 142.0ms)
+
+
+Started GET "/health" for ::1 at 2026-12-21 13:18:34 +0500
+Processing by HealthController#show as */*
+   (2.9ms)  SELECT 1 /*action='show',application='CarsApi',controller='health'*/
+  ↳ app/controllers/health_controller.rb:3:in 'HealthController#show'
+Completed 200 OK in 5ms (Views: 0.1ms | ActiveRecord: 2.9ms (1 query, 0 cached) | GC: 0.0ms)

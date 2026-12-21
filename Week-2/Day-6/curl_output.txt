@@ -1,0 +1,37 @@
+$ curl -i localhost:3000/health   (1st request)
+HTTP/1.1 200 OK
+x-frame-options: SAMEORIGIN
+x-xss-protection: 0
+x-content-type-options: nosniff
+x-permitted-cross-domain-policies: none
+referrer-policy: strict-origin-when-cross-origin
+content-type: application/json; charset=utf-8
+vary: Accept, X-Requested-With
+etag: W/"42359e28eb68c28a81a302ab511e8138"
+cache-control: max-age=0, private, must-revalidate
+x-request-id: 68a9e180-526d-4145-ab29-4e432fe3e3a2
+x-runtime: 0.301840
+server-timing: start_processing.action_controller;dur=0.03, sql.active_record;dur=219.40, process_action.action_controller;dur=225.20
+date: Mon, 21 Dec 2026 08:18:25 GMT
+content-length: 31
+
+{"status":"ok","database":"up"}
+
+$ curl -i localhost:3000/health   (2nd request)
+HTTP/1.1 200 OK
+x-frame-options: SAMEORIGIN
+x-xss-protection: 0
+x-content-type-options: nosniff
+x-permitted-cross-domain-policies: none
+referrer-policy: strict-origin-when-cross-origin
+content-type: application/json; charset=utf-8
+vary: Accept, X-Requested-With
+etag: W/"42359e28eb68c28a81a302ab511e8138"
+cache-control: max-age=0, private, must-revalidate
+x-request-id: 357f822d-21e7-4010-8f58-194baa27d657
+x-runtime: 0.009192
+server-timing: start_processing.action_controller;dur=0.01, sql.active_record;dur=2.93, process_action.action_controller;dur=4.67
+date: Mon, 21 Dec 2026 08:18:34 GMT
+content-length: 31
+
+{"status":"ok","database":"up"}
