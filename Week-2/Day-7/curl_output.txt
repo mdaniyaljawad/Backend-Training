@@ -1,0 +1,77 @@
+
+$ curl http://localhost:3000/api/v1/cars
+HTTP/1.1 200 OK
+content-type: application/json; charset=utf-8
+
+[]
+
+$ curl -X POST http://localhost:3000/api/v1/cars -H Content-Type: application/json -d {"car":{"make":"Toyota","model":"Corolla","year":2021,"price_cents":1850000}}
+HTTP/1.1 201 Created
+content-type: application/json; charset=utf-8
+
+{"id":1,"make":"Toyota","model":"Corolla","year":2021,"price_cents":1850000,"created_at":"2026-12-21T09:26:42.223Z","updated_at":"2026-12-21T09:26:42.223Z"}
+
+$ curl -X POST http://localhost:3000/api/v1/cars -H Content-Type: application/json -d {"make":"Honda","model":"Civic","year":2022,"price_cents":2400000}
+HTTP/1.1 201 Created
+content-type: application/json; charset=utf-8
+
+{"id":2,"make":"Honda","model":"Civic","year":2022,"price_cents":2400000,"created_at":"2026-12-21T09:26:42.270Z","updated_at":"2026-12-21T09:26:42.270Z"}
+
+$ curl http://localhost:3000/api/v1/cars
+HTTP/1.1 200 OK
+content-type: application/json; charset=utf-8
+
+[{"id":1,"make":"Toyota","model":"Corolla","year":2021,"price_cents":1850000,"created_at":"2026-12-21T09:26:42.223Z","updated_at":"2026-12-21T09:26:42.223Z"},{"id":2,"make":"Honda","model":"Civic","year":2022,"price_cents":2400000,"created_at":"2026-12-21T09:26:42.270Z","updated_at":"2026-12-21T09:26:42.270Z"}]
+
+$ curl http://localhost:3000/api/v1/cars/1
+HTTP/1.1 200 OK
+content-type: application/json; charset=utf-8
+
+{"id":1,"make":"Toyota","model":"Corolla","year":2021,"price_cents":1850000,"created_at":"2026-12-21T09:26:42.223Z","updated_at":"2026-12-21T09:26:42.223Z"}
+
+$ curl -X PATCH http://localhost:3000/api/v1/cars/1 -H Content-Type: application/json -d {"car":{"price_cents":1750000}}
+HTTP/1.1 200 OK
+content-type: application/json; charset=utf-8
+
+{"price_cents":1750000,"year":2021,"id":1,"make":"Toyota","model":"Corolla","created_at":"2026-12-21T09:26:42.223Z","updated_at":"2026-12-21T09:26:42.379Z"}
+
+$ curl -X DELETE http://localhost:3000/api/v1/cars/2
+HTTP/1.1 204 No Content
+
+
+
+$ curl http://localhost:3000/api/v1/cars/2
+HTTP/1.1 404 Not Found
+content-type: application/json; charset=utf-8
+
+{"error":{"code":"not_found","message":"Car not found","details":{}}}
+
+$ curl -X POST http://localhost:3000/api/v1/cars -H Content-Type: application/json -d {"car":{"make":"","model":"X","year":1800,"price_cents":-5}}
+HTTP/1.1 422 Unprocessable Content
+content-type: application/json; charset=utf-8
+
+{"error":{"code":"validation_failed","message":"Validation failed","details":{"make":["can't be blank"],"year":["must be greater than 1900"],"price_cents":["must be greater than or equal to 0"]}}}
+
+$ curl -X PATCH http://localhost:3000/api/v1/cars/1 -H Content-Type: application/json -d {"car":{"year":"abc"}}
+HTTP/1.1 422 Unprocessable Content
+content-type: application/json; charset=utf-8
+
+{"error":{"code":"validation_failed","message":"Validation failed","details":{"year":["is not a number"]}}}
+
+$ curl -X POST http://localhost:3000/api/v1/cars -H Content-Type: application/json -d {}
+HTTP/1.1 400 Bad Request
+content-type: application/json; charset=utf-8
+
+{"error":{"code":"bad_request","message":"param is missing or the value is empty or invalid: car","details":{}}}
+
+$ curl -X POST http://localhost:3000/api/v1/cars -H Content-Type: application/json -d {"car":{"make":"BMW","model":"X5","year":2020,"price_cents":5000000,"id":99,"admin":true}}
+HTTP/1.1 201 Created
+content-type: application/json; charset=utf-8
+
+{"id":3,"make":"BMW","model":"X5","year":2020,"price_cents":5000000,"created_at":"2026-12-21T09:26:42.619Z","updated_at":"2026-12-21T09:26:42.619Z"}
+
+$ curl -X DELETE http://localhost:3000/api/v1/cars/999
+HTTP/1.1 404 Not Found
+content-type: application/json; charset=utf-8
+
+{"error":{"code":"not_found","message":"Car not found","details":{}}}
