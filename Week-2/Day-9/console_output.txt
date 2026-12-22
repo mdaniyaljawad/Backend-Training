@@ -1,0 +1,96 @@
+irb> dealer = Dealer.find(1)
+=> #<Dealer id: 1, name: "Marina Motors", city: "Dubai", created_at: "2026-12-22 07:24:52.992031000 +0000", updated_at: "2026-12-22 07:24:52.992031000 +0000">
+
+irb> dealer.cars.to_sql
+=> SELECT "cars".* FROM "cars" WHERE "cars"."dealer_id" = 1
+
+irb> dealer.cars.count
+=> 17
+
+irb> car = Car.find(1)
+=> #<Car id: 1, dealer_id: 1, make: "Toyota", year: 2015, price_cents: 1000000, vin: "SEEDVIN0000000000", created_at: "2026-12-22 07:24:53.062853000 +0000", updated_at: "2026-12-22 07:24:53.062853000 +0000", sold_at: nil>
+
+irb> car.inspections.to_sql
+=> SELECT "inspections".* FROM "inspections" WHERE "inspections"."car_id" = 1
+
+irb> car.inspections.pluck(:inspected_on, :result)
+=> [[Thu, 01 Oct 2026, "passed"], [Sun, 01 Nov 2026, "passed"]]
+
+irb> Car.available.to_sql
+=> SELECT "cars".* FROM "cars" WHERE "cars"."sold_at" IS NULL
+
+irb> Car.cheaper_than(2_000_000).to_sql
+=> SELECT "cars".* FROM "cars" WHERE "cars"."price_cents" < 2000000
+
+irb> Car.newest_first.to_sql
+=> SELECT "cars".* FROM "cars" ORDER BY "cars"."created_at" DESC
+
+irb> dealer.cars.available.cheaper_than(2_000_000).newest_first.to_sql
+=> SELECT "cars".* FROM "cars" WHERE "cars"."dealer_id" = 1 AND "cars"."sold_at" IS NULL AND "cars"."price_cents" < 2000000 ORDER BY "cars"."created_at" DESC
+
+irb> dealer.cars.available.where(make: "Toyota").to_sql
+=> SELECT "cars".* FROM "cars" WHERE "cars"."dealer_id" = 1 AND "cars"."sold_at" IS NULL AND "cars"."make" = 'Toyota'
+
+irb> dealer.cars.available.cheaper_than(1_500_000).to_sql
+=> SELECT "cars".* FROM "cars" WHERE "cars"."dealer_id" = 1 AND "cars"."sold_at" IS NULL AND "cars"."price_cents" < 1500000
+
+irb> dealer.cars.available.where(make: "Toyota").cheaper_than(1_500_000).order(:price_cents, :id).to_sql
+=> SELECT "cars".* FROM "cars" WHERE "cars"."dealer_id" = 1 AND "cars"."sold_at" IS NULL AND "cars"."make" = 'Toyota' AND "cars"."price_cents" < 1500000 ORDER BY "cars"."price_cents" ASC, "cars"."id" ASC
+
+irb> dealer.cars.available.where(make: "Toyota").cheaper_than(1_500_000).order(:price_cents, :id).pluck(:id, :make, :price_cents)
+=> [[1, "Toyota", 1000000]]
+
+irb> Car.where(make: ["Kia", "Nissan"]).to_sql
+=> SELECT "cars".* FROM "cars" WHERE "cars"."make" IN ('Kia', 'Nissan')
+
+irb> Car.where(year: 2020..2024).to_sql
+=> SELECT "cars".* FROM "cars" WHERE "cars"."year" BETWEEN 2020 AND 2024
+
+irb> Car.where.not(make: "Kia").to_sql
+=> SELECT "cars".* FROM "cars" WHERE "cars"."make" != 'Kia'
+
+irb> Car.where(make: "Kia").or(Car.where(year: 2024)).to_sql
+=> SELECT "cars".* FROM "cars" WHERE ("cars"."make" = 'Kia' OR "cars"."year" = 2024)
+
+irb> Car.select(:vin).order(price_cents: :asc).to_sql
+=> SELECT "cars"."vin" FROM "cars" ORDER BY "cars"."price_cents" ASC
+
+irb> Car.joins(:dealer).where(dealers: { city: "Dubai" }).to_sql
+=> SELECT "cars".* FROM "cars" INNER JOIN "dealers" ON "dealers"."id" = "cars"."dealer_id" WHERE "dealers"."city" = 'Dubai'
+
+irb> Car.joins(:dealer).where(dealers: { city: "Dubai" }).includes(:dealer).to_sql
+=> SELECT "cars"."id" AS t0_r0, "cars"."dealer_id" AS t0_r1, "cars"."make" AS t0_r2, "cars"."year" AS t0_r3, "cars"."price_cents" AS t0_r4, "cars"."vin" AS t0_r5, "cars"."created_at" AS t0_r6, "cars"."updated_at" AS t0_r7, "cars"."sold_at" AS t0_r8, "dealers"."id" AS t1_r0, "dealers"."name" AS t1_r1, "dealers"."city" AS t1_r2, "dealers"."created_at" AS t1_r3, "dealers"."updated_at" AS t1_r4 FROM "cars" INNER JOIN "dealers" ON "dealers"."id" = "cars"."dealer_id" WHERE "dealers"."city" = 'Dubai'
+
+irb> Car.includes(:dealer).limit(3).to_sql
+=> SELECT "cars".* FROM "cars" LIMIT 3
+
+irb> cars = Car.available; nil
+=> nil
+
+irb> cars.loaded?
+=> nil
+
+irb> cars = cars.where(make: "Kia"); nil
+=> nil
+
+irb> cars.loaded?
+=> nil
+
+irb> cars.to_a.size
+=> 13
+
+irb> cars.loaded?
+=> true
+
+irb> Car.exists?(vin: "SEEDVIN0000000001")
+=> true
+
+irb> Car.exists?(vin: "NOPE")
+=> false
+
+irb> Car.available.count
+=> 40
+
+irb> Car.available.find_each(batch_size: 15).count
+=> 40
+

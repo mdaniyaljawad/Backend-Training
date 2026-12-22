@@ -1,0 +1,21 @@
+$ bin/rails db:migrate
+== 20261222072332 AddSoldAtToCars: migrating ==================================
+-- add_column(:cars, :sold_at, :datetime)
+== 20261222072332 AddSoldAtToCars: migrated (0.0066s) =========================
+== 20261222072333 CreateInspections: migrating ================================
+-- create_table(:inspections)
+== 20261222072333 CreateInspections: migrated (0.0123s) =======================
+
+$ bin/rails db:rollback  (newest migration only)
+== 20261222072333 CreateInspections: reverting ================================
+== 20261222072333 CreateInspections: reverted (0.0099s) =======================
+
+$ bin/rails db:migrate
+== 20261222072333 CreateInspections: migrating ================================
+== 20261222072333 CreateInspections: migrated (0.0137s) =======================
+
+$ bin/rails db:seed
+Seeded 3 dealers, 50 cars (40 available) and 40 inspections
+
+$ bin/rails db:seed  (again)
+Seeded 3 dealers, 50 cars (40 available) and 40 inspections

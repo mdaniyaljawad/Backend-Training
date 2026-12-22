@@ -1,0 +1,19 @@
+Started GET "/api/v1/dealers/1/cars" for ::1 at 2026-12-22 12:25:05 +0500
+  Dealer Load (0.7ms)  SELECT "dealers".* FROM "dealers" WHERE "dealers"."id" = 1 LIMIT 1
+  Car Load (1.0ms)  SELECT "cars".* FROM "cars" WHERE "cars"."dealer_id" = 1 AND "cars"."sold_at" IS NULL ORDER BY "cars"."price_cents" ASC, "cars"."id" ASC
+Started GET "/api/v1/dealers/1/cars?make=Toyota" for ::1 at 2026-12-22 12:25:05 +0500
+  Dealer Load (0.9ms)  SELECT "dealers".* FROM "dealers" WHERE "dealers"."id" = 1 LIMIT 1
+  Car Load (0.9ms)  SELECT "cars".* FROM "cars" WHERE "cars"."dealer_id" = 1 AND "cars"."sold_at" IS NULL AND "cars"."make" = 'Toyota' ORDER BY "cars"."price_cents" ASC, "cars"."id" ASC
+Started GET "/api/v1/dealers/1/cars?max_price_cents=1500000" for ::1 at 2026-12-22 12:25:05 +0500
+  Dealer Load (0.7ms)  SELECT "dealers".* FROM "dealers" WHERE "dealers"."id" = 1 LIMIT 1
+  Car Load (1.0ms)  SELECT "cars".* FROM "cars" WHERE "cars"."dealer_id" = 1 AND "cars"."sold_at" IS NULL AND "cars"."price_cents" < 1500000 ORDER BY "cars"."price_cents" ASC, "cars"."id" ASC
+Started GET "/api/v1/dealers/1/cars?make=Toyota&max_price_cents=1500000" for ::1 at 2026-12-22 12:25:05 +0500
+  Dealer Load (1.0ms)  SELECT "dealers".* FROM "dealers" WHERE "dealers"."id" = 1 LIMIT 1
+  Car Load (1.0ms)  SELECT "cars".* FROM "cars" WHERE "cars"."dealer_id" = 1 AND "cars"."sold_at" IS NULL AND "cars"."make" = 'Toyota' AND "cars"."price_cents" < 1500000 ORDER BY "cars"."price_cents" ASC, "cars"."id" ASC
+Started GET "/api/v1/dealers/1/cars?make=Zzz" for ::1 at 2026-12-22 12:25:05 +0500
+  Dealer Load (0.8ms)  SELECT "dealers".* FROM "dealers" WHERE "dealers"."id" = 1 LIMIT 1
+  Car Load (0.6ms)  SELECT "cars".* FROM "cars" WHERE "cars"."dealer_id" = 1 AND "cars"."sold_at" IS NULL AND "cars"."make" = 'Zzz' ORDER BY "cars"."price_cents" ASC, "cars"."id" ASC
+Started GET "/api/v1/dealers/999/cars" for ::1 at 2026-12-22 12:25:05 +0500
+  Dealer Load (0.8ms)  SELECT "dealers".* FROM "dealers" WHERE "dealers"."id" = 999 LIMIT 1
+Started GET "/api/v1/dealers/1/cars?max_price_cents=abc" for ::1 at 2026-12-22 12:25:06 +0500
+  Dealer Load (0.8ms)  SELECT "dealers".* FROM "dealers" WHERE "dealers"."id" = 1 LIMIT 1

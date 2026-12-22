@@ -1,0 +1,51 @@
+
+$ curl "/dealers/1/cars"
+HTTP 200
+14 cars
+  id=1   Toyota   1000000  sold_at=None
+  id=4   Kia      1150000  sold_at=None
+  id=7   Nissan   1300000  sold_at=None
+  id=13  Kia      1600000  sold_at=None
+  id=16  Nissan   1750000  sold_at=None
+  id=19  Toyota   1900000  sold_at=None
+  id=22  Kia      2050000  sold_at=None
+  id=28  Toyota   2350000  sold_at=None
+  id=31  Kia      2500000  sold_at=None
+  id=34  Nissan   2650000  sold_at=None
+  id=37  Toyota   2800000  sold_at=None
+  id=43  Nissan   3100000  sold_at=None
+  id=46  Toyota   3250000  sold_at=None
+  id=49  Kia      3400000  sold_at=None
+
+$ curl "/dealers/1/cars?make=Toyota"
+HTTP 200
+5 cars
+  id=1   Toyota   1000000  sold_at=None
+  id=19  Toyota   1900000  sold_at=None
+  id=28  Toyota   2350000  sold_at=None
+  id=37  Toyota   2800000  sold_at=None
+  id=46  Toyota   3250000  sold_at=None
+
+$ curl "/dealers/1/cars?max_price_cents=1500000"
+HTTP 200
+3 cars
+  id=1   Toyota   1000000  sold_at=None
+  id=4   Kia      1150000  sold_at=None
+  id=7   Nissan   1300000  sold_at=None
+
+$ curl "/dealers/1/cars?make=Toyota&max_price_cents=1500000"
+HTTP 200
+1 cars
+  id=1   Toyota   1000000  sold_at=None
+
+$ curl "/dealers/1/cars?make=Zzz"
+HTTP 200
+0 cars
+
+$ curl "/dealers/999/cars"
+HTTP 404
+{"error": {"code": "not_found", "message": "Dealer not found", "details": {}}}
+
+$ curl "/dealers/1/cars?max_price_cents=abc"
+HTTP 400
+{"error": {"code": "bad_request", "message": "max_price_cents must be a whole number", "details": {}}}
