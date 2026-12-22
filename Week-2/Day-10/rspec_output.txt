@@ -1,0 +1,28 @@
+
+Api::V1::Cars
+  GET /api/v1/cars
+    returns cars with their dealer and the page metadata
+    returns only the fields in the serializer
+    paginates with page and per_page
+    caps per_page at 100
+    leaves sold cars out
+    filters by make and maximum price
+    loads the dealers in one query, not one per car
+    returns 400 for a non-numeric max_price_cents
+  GET /api/v1/dealers/:dealer_id/cars
+    returns only that dealer's cars
+    returns 404 for an unknown dealer
+  GET /api/v1/cars/:id
+    returns the car with its dealer
+    returns 404 in the standard error format when the car does not exist
+  POST /api/v1/cars
+    creates a car and returns 201 with its JSON
+    ignores fields that are not permitted
+    returns 422 with field errors when the car is invalid
+    returns 422 when the dealer does not exist
+    does not save anything when the car is invalid
+    returns 400 when the car key is missing
+
+Finished in 0.62562 seconds (files took 1.71 seconds to load)
+18 examples, 0 failures
+
